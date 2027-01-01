@@ -22,7 +22,7 @@ module Crytic
     end
 
     def mutated(mutant : Crystal::Transformer)
-      MutatedSubject.new(path, ast.to_s, ast.transform(mutant).to_s)
+      MutatedSubject.new(path, ast.to_s, ast.clone.transform(mutant).to_s)
     end
 
     def mutated(mutant : Crystal::Visitor)

@@ -40,6 +40,16 @@ module Crytic
         applied_mutant_twice = subject.mutated(number_literal_change)
         applied_mutant_twice.source_code.should eq "0"
       end
+
+      it "doesn't mutate the original ast for transformer mutants" do
+        mutant = Mutant::AndOrSwap.at(location_at(
+          line_number: 1,
+          column_number: 6))
+        subject = Subject.new(source: "puts(1 && 2)", path: "")
+        subject.mutated(mutant)
+        applied_mutant_twice = subject.mutated(mutant)
+        applied_mutant_twice.original_source_code.should eq "puts(1 && 2)"
+      end
     end
 
     describe "#inspect" do
